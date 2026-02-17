@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APS - Asgardians Pro Scrims</title>
+<link rel="icon" href="https://i.ibb.co/v6XBSxSD/aps-logo.png">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #000;
+  color: white;
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #0f0f0f, #1a1a1a, #0f0f0f);
+  z-index: -2;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+  z-index: -1;
+}
+
+.container {
+  background: rgba(17, 17, 17, 0.95);
+  padding: 40px;
+  width: 95%;
+  max-width: 800px;
+  margin: 0 auto;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(212, 175, 55, 0.2), 0 0 100px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.logo-container {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 15px;
+  filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.5));
+  animation: logoGlow 3s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.8));
+  }
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 28px;
+  background: linear-gradient(135deg, #d4af37, #f4d03f, #d4af37);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.tagline {
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+  margin-bottom: 30px;
+  font-style: italic;
+}
+
+h3 {
+  margin: 25px 0 15px;
+  color: #d4af37;
+  border-bottom: 2px solid #d4af37;
+  padding-bottom: 8px;
+}
+
+h4 {
+  margin: 15px 0 10px;
+  color: #888;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: 2px solid #333;
+  background: #222;
+  color: white;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #d4af37;
+  background: #2a2a2a;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.primary {
+  background: linear-gradient(135deg, #d4af37, #f4d03f);
+  color: #000;
+  font-weight: bold;
+}
+
+.danger {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  color: white;
+}
+
+.google-btn {
+  background: white;
+  color: #444;
+  border: 2px solid #ddd;
+}
+
+.google-btn:hover {
+  background: #f8f8f8;
+  box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+}
+
+.facebook-btn {
+  background: #1877f2;
+  color: white;
+}
+
+.facebook-btn:hover {
+  background: #0d65d9;
+  box-shadow: 0 5px 15px rgba(24, 119, 242, 0.4);
+}
+
+.hidden {
+  display: none;
+}
+
+.card {
+  background: #1a1a1a;
+  padding: 15px;
+  margin-top: 12px;
+  border-radius: 12px;
+  border-left: 4px solid #d4af37;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  background: #222;
+  transform: translateX(5px);
+  box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+}
+
+.card h4 {
+  color: #d4af37;
+  margin: 0 0 8px 0;
+  text-transform: none;
+  font-size: 16px;
+}
+
+.card p {
+  color: #ccc;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 8px;
+  margin: 10px 0;
+}
+
+.user-card {
+  background: #1a1a1a;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 15px;
+  border: 2px solid #333;
+  transition: all 0.3s ease;
+}
+
+.user-card:hover {
+  border-color: #d4af37;
+  box-shadow: 0 5px 20px rgba(212, 175, 55, 0.2);
+}
+
+.user-card-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #333;
+}
+
+.user-card-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid #d4af37;
+  object-fit: cover;
+}
+
+.user-card-info {
+  flex: 1;
+}
+
+.user-card-name {
+  color: #d4af37;
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.user-card-email {
+  color: #888;
+  font-size: 14px;
+}
+
+.user-card-details {
+  color: #ccc;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.user-card-details strong {
+  color: #d4af37;
+}
+
+#error {
+  color: #ff416c;
+  text-align: center;
+  margin-top: 15px;
+  padding: 10px;
+  background: rgba(255, 65, 108, 0.1);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.user-profile {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(244, 208, 63, 0.1));
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  text-align: center;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.user-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  border: 3px solid #d4af37;
+  object-fit: cover;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+.user-email {
+  color: #888;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.divider {
+  text-align: center;
+  margin: 20px 0;
+  color: #666;
+  position: relative;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 42%;
+  height: 1px;
+  background: #333;
+}
+
+.divider::before {
+  left: 0;
+}
+
+.divider::after {
+  right: 0;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .container {
+    padding: 25px;
+  }
+  
+  .logo {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: linear-gradient(135deg, #d4af37, #f4d03f);
+  color: #000;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-left: 10px;
+}
+
+.loading {
+  text-align: center;
+  padding: 20px;
+  color: #888;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 30px;
+  color: #666;
+  font-style: italic;
+}
+
+.file-input-wrapper {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  width: 100%;
+  margin: 10px 0;
+}
+
+.file-input-wrapper input[type=file] {
+  position: absolute;
+  left: -9999px;
+}
+
+.file-input-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 15px;
+  background: #222;
+  color: white;
+  border: 2px dashed #d4af37;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.file-input-label:hover {
+  background: #2a2a2a;
+  border-color: #f4d03f;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+}
+
+.image-preview {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 10px 0;
+  border: 2px solid #d4af37;
+}
+
+.profile-photo-preview {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  margin: 15px auto;
+  border: 3px solid #d4af37;
+  object-fit: cover;
+  display: block;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background: #333;
+  border-radius: 2px;
+  margin: 10px 0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #d4af37, #f4d03f);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #333;
+  overflow-x: auto;
+}
+
+.nav-tab {
+  padding: 10px 15px;
+  background: none;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.3s ease;
+  width: auto;
+  margin: 0;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.nav-tab:hover {
+  color: #d4af37;
+  transform: none;
+  box-shadow: none;
+}
+
+.nav-tab.active {
+  color: #d4af37;
+  border-bottom-color: #d4af37;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.news-feed {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.news-card {
+  background: #1a1a1a;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  transition: all 0.3s ease;
+}
+
+.news-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+}
+
+.news-card-image {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.news-card-content {
+  padding: 20px;
+}
+
+.news-card-title {
+  font-size: 24px;
+  color: #d4af37;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.news-card-text {
+  color: #ccc;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  white-space: pre-wrap;
+}
+
+.news-card-meta {
+  color: #666;
+  font-size: 12px;
+  border-top: 1px solid #333;
+  padding-top: 10px;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #333;
+  color: #666;
+  font-size: 12px;
+}
+
+.map-container {
+  margin: 15px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #d4af37;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 500px;
+  border: none;
+  display: block;
+}
+
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  background: rgba(212, 175, 55, 0.1);
+  color: #d4af37;
+  text-decoration: none;
+  border-radius: 8px;
+  border: 1px solid #d4af37;
+  margin: 10px 0;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.map-link:hover {
+  background: rgba(212, 175, 55, 0.2);
+  transform: translateX(5px);
+}
+
+.map-help {
+  background: rgba(212, 175, 55, 0.1);
+  padding: 12px;
+  border-radius: 8px;
+  margin: 10px 0;
+  font-size: 13px;
+  color: #ccc;
+  border-left: 3px solid #d4af37;
+}
+
+.upload-status {
+  text-align: center;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.upload-status.success {
+  background: rgba(52, 211, 153, 0.1);
+  color: #34d399;
+  border: 1px solid #34d399;
+}
+
+.upload-status.error {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid #ef4444;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(244, 208, 63, 0.05));
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #d4af37;
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 32px;
+  font-weight: bold;
+  color: #d4af37;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #888;
+  text-transform: uppercase;
+}
+
+.search-box {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 15px 0;
+  border-radius: 10px;
+  border: 2px solid #d4af37;
+  background: #222;
+  color: white;
+  font-size: 14px;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  border: 2px solid #333;
+  background: #222;
+  color: #888;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: auto;
+  margin: 0;
+  font-size: 14px;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  border-color: #d4af37;
+  color: #d4af37;
+  background: rgba(212, 175, 55, 0.1);
+  transform: none;
+  box-shadow: none;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="logo-container">
+  <img src="https://i.ibb.co/v6XBSxSD/aps-logo.png" alt="APS Logo" class="logo">
+  <h2>ASGARDIANS PRO SCRIMS</h2>
+  <p class="tagline">Elite Gaming Community</p>
+</div>
+
+<!-- AUTH -->
+<div id="authBox">
+  <button id="googleBtn" class="google-btn">
+    <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+      <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+      <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+      <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+      <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+    </svg>
+    Sign in with Google
+  </button>
+
+  <button id="facebookBtn" class="facebook-btn">
+    <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white">
+      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+    </svg>
+    Sign in with Facebook
+  </button>
+
+  <div class="divider">or</div>
+
+  <input id="email" placeholder="Email" type="email">
+  <input id="password" type="password" placeholder="Password">
+
+  <button id="loginBtn" class="primary">Login</button>
+  <button id="registerBtn" class="primary">Register</button>
+  <button id="forgotBtn" class="danger">Forgot Password</button>
+
+  <p id="error"></p>
+</div>
+
+<!-- USER PANEL -->
+<div id="dashboard" class="hidden">
+
+  <div class="user-profile">
+    <img id="userAvatar" src="https://via.placeholder.com/80" alt="Avatar" class="user-avatar">
+    <div id="userDisplayName" style="font-size: 20px; font-weight: bold;">Loading...</div>
+    <div id="userEmail" class="user-email"></div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <div class="nav-tabs">
+    <button class="nav-tab active" data-tab="news">📰 News</button>
+    <button class="nav-tab" data-tab="profile">👤 Profile</button>
+    <button class="nav-tab" data-tab="team">🎮 Team</button>
+    <button class="nav-tab" data-tab="maps">🗺️ Maps</button>
+    <button class="nav-tab hidden" id="adminTab" data-tab="admin">👑 Admin</button>
+  </div>
+
+  <!-- News Tab -->
+  <div id="newsTab" class="tab-content active">
+    <div id="newsFeed" class="news-feed">
+      <div class="loading">Loading news...</div>
+    </div>
+  </div>
+
+  <!-- Profile Tab -->
+  <div id="profileTab" class="tab-content">
+    <h3>👤 Profile Settings</h3>
+    
+    <h4>Current Profile Picture</h4>
+    <img id="currentProfilePhoto" class="profile-photo-preview" src="https://via.placeholder.com/150" alt="Profile Photo">
+    
+    <div class="file-input-wrapper">
+      <input type="file" id="profilePhotoInput" accept="image/*">
+      <label for="profilePhotoInput" class="file-input-label">
+        <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/>
+          <path d="M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2h-12zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1h12z"/>
+        </svg>
+        📸 Upload Profile Picture
+      </label>
+    </div>
+    
+    <div id="profileUploadProgress" class="progress-bar hidden">
+      <div id="profileProgressFill" class="progress-fill"></div>
+    </div>
+    
+    <div id="profileUploadStatus"></div>
+    
+    <h4 style="margin-top: 20px;">Profile Information</h4>
+    <input id="username" placeholder="Username (In-Game Name)">
+    <input id="dob" type="date" placeholder="Date of Birth">
+    
+    <button id="saveProfile" class="primary">💾 Save Profile</button>
+  </div>
+
+  <!-- Team Tab -->
+  <div id="teamTab" class="tab-content">
+    <h3>🎮 Team Information</h3>
+    <input id="teamName" placeholder="Team Name">
+
+    <h4>Main Players (4)</h4>
+    <div class="team-grid">
+      <input id="main1" placeholder="Main Player 1">
+      <input id="main2" placeholder="Main Player 2">
+      <input id="main3" placeholder="Main Player 3">
+      <input id="main4" placeholder="Main Player 4">
+    </div>
+
+    <h4>Substitute Players (2)</h4>
+    <div class="team-grid">
+      <input id="sub1" placeholder="Substitute 1">
+      <input id="sub2" placeholder="Substitute 2">
+    </div>
+
+    <h4>📍 Drop Locations</h4>
+    
+    <div style="margin-top: 15px;">
+      <strong style="color: #d4af37;">Erangel</strong>
+      <div class="team-grid">
+        <input id="erangel1" placeholder="Primary Drop">
+        <input id="erangel2" placeholder="Secondary Drop">
+      </div>
+    </div>
+
+    <div style="margin-top: 15px;">
+      <strong style="color: #d4af37;">Miramar</strong>
+      <div class="team-grid">
+        <input id="miramar1" placeholder="Primary Drop">
+        <input id="miramar2" placeholder="Secondary Drop">
+      </div>
+    </div>
+
+    <div style="margin-top: 15px;">
+      <strong style="color: #d4af37;">Rondo</strong>
+      <div class="team-grid">
+        <input id="rondo1" placeholder="Primary Drop">
+        <input id="rondo2" placeholder="Secondary Drop">
+      </div>
+    </div>
+
+    <button id="saveTeam" class="primary">💾 Save Team Info</button>
+  </div>
+
+  <!-- Maps Tab -->
+  <div id="mapsTab" class="tab-content">
+    <h3>🗺️ PUBG Maps - Plan Your Drops</h3>
+    
+    <div class="map-help">
+      💡 <strong>Tip:</strong> Use these interactive maps to plan your drop locations and mark strategic positions for your team.
+    </div>
+
+    <h4 style="margin-top: 20px;">Erangel Map</h4>
+    <div class="map-container">
+      <iframe src="https://pubgmap.io/erangel.html?/v2/30/4ftla8/BLeG/W4ok7ag-46ghcw" allowfullscreen></iframe>
+    </div>
+    <a href="https://pubgmap.io/erangel.html" target="_blank" class="map-link">
+      🔗 Open Erangel Map in New Tab
+    </a>
+
+    <h4 style="margin-top: 30px;">Miramar Map</h4>
+    <div class="map-container">
+      <iframe src="https://pubgmap.io/miramar.html" allowfullscreen></iframe>
+    </div>
+    <a href="https://pubgmap.io/miramar.html" target="_blank" class="map-link">
+      🔗 Open Miramar Map in New Tab
+    </a>
+
+    <h4 style="margin-top: 30px;">Sanhok Map</h4>
+    <div class="map-container">
+      <iframe src="https://pubgmap.io/sanhok.html" allowfullscreen></iframe>
+    </div>
+    <a href="https://pubgmap.io/sanhok.html" target="_blank" class="map-link">
+      🔗 Open Sanhok Map in New Tab
+    </a>
+
+    <h4 style="margin-top: 30px;">Vikendi Map</h4>
+    <div class="map-container">
+      <iframe src="https://pubgmap.io/vikendi.html" allowfullscreen></iframe>
+    </div>
+    <a href="https://pubgmap.io/vikendi.html" target="_blank" class="map-link">
+      🔗 Open Vikendi Map in New Tab
+    </a>
+  </div>
+
+  <!-- Admin Tab -->
+  <div id="adminTabContent" class="tab-content">
+    <h3>👑 Admin Dashboard <span class="badge">ADMIN ONLY</span></h3>
+    
+    <!-- Stats Overview -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number" id="totalUsers">0</div>
+        <div class="stat-label">Total Users</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="totalTeams">0</div>
+        <div class="stat-label">Teams</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="totalNews">0</div>
+        <div class="stat-label">News Posts</div>
+      </div>
+    </div>
+
+    <!-- Post News -->
+    <h4 style="margin-top: 30px;">📢 Create News Post</h4>
+    <input id="newsTitle" placeholder="News Title">
+    <textarea id="newsContent" placeholder="News Content (supports line breaks)"></textarea>
+    
+    <div class="file-input-wrapper">
+      <input type="file" id="newsImage" accept="image/*">
+      <label for="newsImage" class="file-input-label">
+        <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/>
+          <path d="M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2h-12zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1h12z"/>
+        </svg>
+        📸 Choose Image (Optional)
+      </label>
+    </div>
+    
+    <img id="imagePreview" class="image-preview hidden" alt="Preview">
+    
+    <div id="uploadProgress" class="progress-bar hidden">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+    
+    <button id="postNews" class="primary">📢 Post News</button>
+
+    <!-- View All Users -->
+    <h4 style="margin-top: 40px;">👥 All Registered Users</h4>
+    
+    <input type="text" id="userSearch" class="search-box" placeholder="🔍 Search users by name or email...">
+    
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-filter="all">All Users</button>
+      <button class="filter-btn" data-filter="teams">With Teams</button>
+      <button class="filter-btn" data-filter="noTeams">Without Teams</button>
+    </div>
+    
+    <div id="allUsers">
+      <div class="loading">Loading users...</div>
+    </div>
+
+    <!-- View All Teams -->
+    <h4 style="margin-top: 40px;">🎮 All Registered Teams</h4>
+    <div id="allTeams">
+      <div class="loading">Loading teams...</div>
+    </div>
+  </div>
+
+  <button id="logoutBtn" class="danger" style="margin-top: 30px;">🚪 Logout</button>
+
+</div>
+
+<div class="footer">
+  <p>© 2024 Asgardians Pro Scrims. All rights reserved.</p>
+</div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { 
+  getAuth,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  GoogleAuthProvider,
+  FacebookAuthProvider,
+  signInWithPopup,
+  sendPasswordResetEmail,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { 
+  getFirestore,
+  doc,
+  setDoc,
+  getDoc,
+  collection,
+  addDoc,
+  getDocs,
+  serverTimestamp,
+  query,
+  orderBy
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import {
+  getStorage,
+  ref,
+  uploadBytesResumable,
+  getDownloadURL
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-storage.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA9R1LSbHzbf0_cz5gVNWmau3-7TQJIrRE",
+  authDomain: "storm-b0a55.firebaseapp.com",
+  projectId: "storm-b0a55",
+  storageBucket: "storm-b0a55.firebasestorage.app",
+  messagingSenderId: "428690182832",
+  appId: "1:428690182832:web:0e881d4b3c9203ab952175",
+  measurementId: "G-RJRYM92CL0"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const storage = getStorage(app);
+
+// Admin email - protected
+const ADMIN_EMAIL = "sunnykhoodeeram@gmail.com";
+
+// DOM Elements
+const authBox = document.getElementById("authBox");
+const dashboard = document.getElementById("dashboard");
+const error = document.getElementById("error");
+const imagePreview = document.getElementById("imagePreview");
+const uploadProgress = document.getElementById("uploadProgress");
+const progressFill = document.getElementById("progressFill");
+const currentProfilePhoto = document.getElementById("currentProfilePhoto");
+const profileUploadProgress = document.getElementById("profileUploadProgress");
+const profileProgressFill = document.getElementById("profileProgressFill");
+const profileUploadStatus = document.getElementById("profileUploadStatus");
+
+let selectedImageFile = null;
+let allUsersData = [];
+let allTeamsData = [];
+let currentFilter = 'all';
+
+// Tab Navigation
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    
+    tab.classList.add('active');
+    const tabName = tab.dataset.tab;
+    document.getElementById(tabName + 'Tab').classList.add('active') || 
+    document.getElementById(tabName + 'TabContent').classList.add('active');
+  });
+});
+
+// Filter Buttons
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    displayFilteredUsers();
+  });
+});
+
+// User Search
+document.getElementById('userSearch')?.addEventListener('input', (e) => {
+  displayFilteredUsers(e.target.value);
+});
+
+// News Image Selection
+document.getElementById('newsImage')?.addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (file) {
+    selectedImageFile = file;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      imagePreview.src = e.target.result;
+      imagePreview.classList.remove('hidden');
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+// Profile Photo Selection - FIXED VERSION
+document.getElementById('profilePhotoInput').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  
+  // Validate file size (max 5MB)
+  if (file.size > 5 * 1024 * 1024) {
+    profileUploadStatus.innerHTML = '<div class="upload-status error">⚠️ File too large. Maximum size is 5MB.</div>';
+    setTimeout(() => profileUploadStatus.innerHTML = '', 3000);
+    return;
+  }
+  
+  // Validate file type
+  if (!file.type.startsWith('image/')) {
+    profileUploadStatus.innerHTML = '<div class="upload-status error">⚠️ Please select an image file.</div>';
+    setTimeout(() => profileUploadStatus.innerHTML = '', 3000);
+    return;
+  }
+  
+  // Show preview immediately
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    currentProfilePhoto.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+  
+  // Upload to Firebase Storage
+  try {
+    const user = auth.currentUser;
+    if (!user) {
+      profileUploadStatus.innerHTML = '<div class="upload-status error">❌ Please login first</div>';
+      return;
+    }
+    
+    profileUploadProgress.classList.remove('hidden');
+    profileUploadStatus.innerHTML = '<div class="upload-status">📤 Uploading...</div>';
+    
+    const storageRef = ref(storage, `profile-photos/${user.uid}_${Date.now()}.jpg`);
+    const uploadTask = uploadBytesResumable(storageRef, file);
+    
+    uploadTask.on('state_changed',
+      (snapshot) => {
+        const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+        profileProgressFill.style.width = progress + '%';
+      },
+      (error) => {
+        console.error("Upload error:", error);
+        profileUploadStatus.innerHTML = '<div class="upload-status error">❌ Upload failed: ' + error.message + '</div>';
+        profileUploadProgress.classList.add('hidden');
+        setTimeout(() => profileUploadStatus.innerHTML = '', 5000);
+      },
+      async () => {
+        try {
+          const photoURL = await getDownloadURL(uploadTask.snapshot.ref);
+          
+          // Update Firestore
+          await setDoc(doc(db, "users", user.uid), {
+            photo: photoURL,
+            updatedAt: serverTimestamp()
+          }, { merge: true });
+          
+          // Update UI
+          document.getElementById('userAvatar').src = photoURL;
+          currentProfilePhoto.src = photoURL;
+          
+          profileUploadProgress.classList.add('hidden');
+          profileUploadStatus.innerHTML = '<div class="upload-status success">✅ Photo uploaded successfully!</div>';
+          
+          setTimeout(() => {
+            profileUploadStatus.innerHTML = '';
+          }, 3000);
+        } catch (err) {
+          console.error("Error updating profile:", err);
+          profileUploadStatus.innerHTML = '<div class="upload-status error">❌ Failed to save: ' + err.message + '</div>';
+          profileUploadProgress.classList.add('hidden');
+        }
+      }
+    );
+  } catch (e) {
+    console.error("Error uploading photo:", e);
+    profileUploadStatus.innerHTML = '<div class="upload-status error">❌ Upload failed. Please try again.</div>';
+    profileUploadProgress.classList.add('hidden');
+  }
+});
+
+function showError(message) {
+  error.innerText = message;
+  setTimeout(() => {
+    error.innerText = '';
+  }, 5000);
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+/* LOGIN */
+loginBtn.onclick = async () => {
+  try {
+    await signInWithEmailAndPassword(auth, email.value, password.value);
+    email.value = '';
+    password.value = '';
+  } catch (e) {
+    showError(e.message);
+  }
+};
+
+/* REGISTER - PROTECTED */
+registerBtn.onclick = async () => {
+  try {
+    // Check if trying to register with admin email
+    if (email.value.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+      showError("⛔ This email is reserved. Please use a different email address.");
+      return;
+    }
+    
+    const userCredential = await createUserWithEmailAndPassword(auth, email.value, password.value);
+    await createUserDocument(userCredential.user);
+    alert("Account Created! Welcome to APS!");
+    email.value = '';
+    password.value = '';
+  } catch (e) {
+    showError(e.message);
+  }
+};
+
+/* GOOGLE SIGN IN - PROTECTED */
+googleBtn.onclick = async () => {
+  try {
+    const result = await signInWithPopup(auth, new GoogleAuthProvider());
+    
+    // Check if Google email is admin email
+    if (result.user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+      // Allow admin to login via Google, but don't create new account
+      const userSnap = await getDoc(doc(db, "users", result.user.uid));
+      if (!userSnap.exists()) {
+        await signOut(auth);
+        showError("⛔ This account is reserved for the administrator only.");
+        return;
+      }
+    }
+    
+    await createUserDocument(result.user);
+  } catch (e) {
+    showError(e.message);
+  }
+};
+
+/* FACEBOOK SIGN IN - PROTECTED */
+facebookBtn.onclick = async () => {
+  try {
+    const result = await signInWithPopup(auth, new FacebookAuthProvider());
+    
+    // Check if Facebook email is admin email
+    if (result.user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+      const userSnap = await getDoc(doc(db, "users", result.user.uid));
+      if (!userSnap.exists()) {
+        await signOut(auth);
+        showError("⛔ This account is reserved for the administrator only.");
+        return;
+      }
+    }
+    
+    await createUserDocument(result.user);
+  } catch (e) {
+    showError(e.message);
+  }
+};
+
+/* CREATE/UPDATE USER DOCUMENT */
+async function createUserDocument(user) {
+  try {
+    const userRef = doc(db, "users", user.uid);
+    const userSnap = await getDoc(userRef);
+    
+    if (!userSnap.exists()) {
+      await setDoc(userRef, {
+        email: user.email,
+        username: user.displayName || '',
+        photo: user.photoURL || '',
+        role: user.email === ADMIN_EMAIL ? "admin" : "user",
+        createdAt: serverTimestamp()
+      });
+    }
+  } catch (e) {
+    console.error("Error creating user document:", e);
+  }
+}
+
+/* FORGOT PASSWORD */
+forgotBtn.onclick = async () => {
+  if (!email.value) {
+    showError("Please enter your email address");
+    return;
+  }
+  try {
+    await sendPasswordResetEmail(auth, email.value);
+    alert("Password reset email sent! Check your inbox.");
+  } catch (e) {
+    showError(e.message);
+  }
+};
+
+/* AUTH STATE */
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    authBox.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+
+    document.getElementById('userEmail').textContent = user.email;
+    document.getElementById('userDisplayName').textContent = user.displayName || user.email.split('@')[0];
+    document.getElementById('userAvatar').src = user.photoURL || 'https://via.placeholder.com/80';
+
+    const userSnap = await getDoc(doc(db, "users", user.uid));
+    if (userSnap.exists()) {
+      const userData = userSnap.data();
+      username.value = userData.username || '';
+      dob.value = userData.dob || '';
+      
+      if (userData.photo) {
+        document.getElementById('userAvatar').src = userData.photo;
+        currentProfilePhoto.src = userData.photo;
+      }
+
+      if (userData.role === "admin") {
+        document.getElementById('adminTab').classList.remove('hidden');
+        loadAdminData();
+      }
+    }
+
+    const teamSnap = await getDoc(doc(db, "teams", user.uid));
+    if (teamSnap.exists()) {
+      const team = teamSnap.data();
+      teamName.value = team.teamName || '';
+      main1.value = team.mains?.[0] || '';
+      main2.value = team.mains?.[1] || '';
+      main3.value = team.mains?.[2] || '';
+      main4.value = team.mains?.[3] || '';
+      sub1.value = team.subs?.[0] || '';
+      sub2.value = team.subs?.[1] || '';
+      erangel1.value = team.drops?.erangel?.[0] || '';
+      erangel2.value = team.drops?.erangel?.[1] || '';
+      miramar1.value = team.drops?.miramar?.[0] || '';
+      miramar2.value = team.drops?.miramar?.[1] || '';
+      rondo1.value = team.drops?.rondo?.[0] || '';
+      rondo2.value = team.drops?.rondo?.[1] || '';
+    }
+
+    loadNews();
+  } else {
+    authBox.classList.remove("hidden");
+    dashboard.classList.add("hidden");
+    document.getElementById('adminTab').classList.add('hidden');
+  }
+});
+
+/* SAVE PROFILE */
+saveProfile.onclick = async () => {
+  try {
+    const user = auth.currentUser;
+    const userRef = doc(db, "users", user.uid);
+    const userSnap = await getDoc(userRef);
+    const currentRole = userSnap.exists() ? userSnap.data().role : "user";
+    const currentPhoto = userSnap.exists() ? userSnap.data().photo : '';
+
+    await setDoc(userRef, {
+      email: user.email,
+      username: username.value,
+      dob: dob.value,
+      photo: currentPhoto,
+      role: currentRole,
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+
+    alert("✅ Profile Saved Successfully!");
+  } catch (e) {
+    showError(e.message);
+  }
+};
+
+/* SAVE TEAM */
+saveTeam.onclick = async () => {
+  try {
+    const user = auth.currentUser;
+    
+    if (!teamName.value.trim()) {
+      alert("⚠️ Please enter a team name");
+      return;
+    }
+
+    await setDoc(doc(db, "teams", user.uid), {
+      userId: user.uid,
+      teamName: teamName.value,
+      mains: [main1.value, main2.value, main3.value, main4.value],
+      subs: [sub1.value, sub2.value],
+      drops: {
+        erangel: [erangel1.value, erangel2.value],
+        miramar: [miramar1.value, miramar2.value],
+        rondo: [rondo1.value, rondo2.value]
+      },
+      updatedAt: serverTimestamp()
+    });
+    
+    alert("✅ Team Information Saved Successfully!");
+  } catch (e) {
+    showError(e.message);
+  }
+};
+
+/* POST NEWS */
+document.getElementById('postNews')?.addEventListener('click', async () => {
+  try {
+    const newsTitle = document.getElementById('newsTitle');
+    const newsContent = document.getElementById('newsContent');
+    const postNews = document.getElementById('postNews');
+    
+    if (!newsTitle.value.trim() || !newsContent.value.trim()) {
+      alert("⚠️ Please fill in both title and content");
+      return;
+    }
+
+    postNews.disabled = true;
+    postNews.innerText = "Posting...";
+
+    let imageUrl = null;
+
+    if (selectedImageFile) {
+      uploadProgress.classList.remove('hidden');
+      const storageRef = ref(storage, `news/${Date.now()}_${selectedImageFile.name}`);
+      const uploadTask = uploadBytesResumable(storageRef, selectedImageFile);
+
+      await new Promise((resolve, reject) => {
+        uploadTask.on('state_changed',
+          (snapshot) => {
+            const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+            progressFill.style.width = progress + '%';
+          },
+          (error) => reject(error),
+          async () => {
+            imageUrl = await getDownloadURL(uploadTask.snapshot.ref);
+            resolve();
+          }
+        );
+      });
+    }
+
+    await addDoc(collection(db, "news"), {
+      title: newsTitle.value,
+      content: newsContent.value,
+      imageUrl: imageUrl,
+      createdAt: serverTimestamp(),
+      authorId: auth.currentUser.uid
+    });
+    
+    newsTitle.value = '';
+    newsContent.value = '';
+    selectedImageFile = null;
+    imagePreview.classList.add('hidden');
+    uploadProgress.classList.add('hidden');
+    progressFill.style.width = '0%';
+    document.getElementById('newsImage').value = '';
+    
+    alert("✅ News Posted Successfully!");
+    loadNews();
+    loadAdminData();
+    
+    postNews.disabled = false;
+    postNews.innerHTML = '📢 Post News';
+  } catch (e) {
+    showError(e.message);
+    const postNews = document.getElementById('postNews');
+    postNews.disabled = false;
+    postNews.innerHTML = '📢 Post News';
+  }
+});
+
+/* LOAD NEWS */
+async function loadNews() {
+  try {
+    const q = query(collection(db, "news"), orderBy("createdAt", "desc"));
+    const snap = await getDocs(q);
+    const newsFeed = document.getElementById('newsFeed');
+    newsFeed.innerHTML = "";
+    
+    if (snap.empty) {
+      newsFeed.innerHTML = '<div class="empty-state">📭 No news available yet</div>';
+      return;
+    }
+    
+    snap.forEach(doc => {
+      const d = doc.data();
+      const date = d.createdAt?.toDate().toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      }) || 'Just now';
+      
+      const imageHtml = d.imageUrl ? 
+        `<img src="${d.imageUrl}" alt="News image" class="news-card-image">` : '';
+      
+      newsFeed.innerHTML += `
+        <div class="news-card">
+          ${imageHtml}
+          <div class="news-card-content">
+            <h3 class="news-card-title">${escapeHtml(d.title)}</h3>
+            <p class="news-card-text">${escapeHtml(d.content)}</p>
+            <div class="news-card-meta">📅 ${date}</div>
+          </div>
+        </div>`;
+    });
+  } catch (e) {
+    console.error("Error loading news:", e);
+    document.getElementById('newsFeed').innerHTML = '<div class="empty-state">❌ Error loading news</div>';
+  }
+}
+
+/* LOAD ADMIN DATA */
+async function loadAdminData() {
+  try {
+    const usersSnap = await getDocs(collection(db, "users"));
+    allUsersData = [];
+    usersSnap.forEach(doc => {
+      allUsersData.push({ id: doc.id, ...doc.data() });
+    });
+    
+    const teamsSnap = await getDocs(collection(db, "teams"));
+    allTeamsData = [];
+    teamsSnap.forEach(doc => {
+      allTeamsData.push({ id: doc.id, ...doc.data() });
+    });
+    
+    const newsSnap = await getDocs(collection(db, "news"));
+    
+    document.getElementById('totalUsers').textContent = allUsersData.length;
+    document.getElementById('totalTeams').textContent = allTeamsData.length;
+    document.getElementById('totalNews').textContent = newsSnap.size;
+    
+    displayFilteredUsers();
+    displayTeams();
+    
+  } catch (e) {
+    console.error("Error loading admin data:", e);
+  }
+}
+
+/* DISPLAY FILTERED USERS */
+function displayFilteredUsers(searchTerm = '') {
+  const allUsers = document.getElementById('allUsers');
+  if (!allUsers) return;
+  
+  let filteredUsers = allUsersData;
+  
+  if (currentFilter === 'teams') {
+    filteredUsers = filteredUsers.filter(user => 
+      allTeamsData.some(team => team.userId === user.id)
+    );
+  } else if (currentFilter === 'noTeams') {
+    filteredUsers = filteredUsers.filter(user => 
+      !allTeamsData.some(team => team.userId === user.id)
+    );
+  }
+  
+  if (searchTerm) {
+    filteredUsers = filteredUsers.filter(user => 
+      user.username?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      user.email?.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  }
+  
+  allUsers.innerHTML = "";
+  
+  if (filteredUsers.length === 0) {
+    allUsers.innerHTML = '<div class="empty-state">👥 No users found</div>';
+    return;
+  }
+  
+  filteredUsers.forEach(user => {
+    const team = allTeamsData.find(t => t.userId === user.id);
+    const joined = user.createdAt?.toDate().toLocaleDateString() || 'N/A';
+    
+    allUsers.innerHTML += `
+      <div class="user-card">
+        <div class="user-card-header">
+          <img src="${user.photo || 'https://via.placeholder.com/60'}" alt="Avatar" class="user-card-avatar">
+          <div class="user-card-info">
+            <div class="user-card-name">${escapeHtml(user.username || 'No Name')}</div>
+            <div class="user-card-email">${escapeHtml(user.email)}</div>
+          </div>
+        </div>
+        <div class="user-card-details">
+          <p><strong>DOB:</strong> ${user.dob || 'Not set'}</p>
+          <p><strong>Role:</strong> ${user.role || 'user'}</p>
+          <p><strong>Joined:</strong> ${joined}</p>
+          ${team ? `
+            <p><strong>Team:</strong> ${escapeHtml(team.teamName)}</p>
+            <p><strong>Main Players:</strong> ${team.mains?.filter(m => m).join(', ') || 'None'}</p>
+          ` : '<p style="color: #888;"><em>No team registered</em></p>'}
+        </div>
+      </div>`;
+  });
+}
+
+/* DISPLAY TEAMS */
+function displayTeams() {
+  const allTeams = document.getElementById('allTeams');
+  if (!allTeams) return;
+  
+  allTeams.innerHTML = "";
+  
+  if (allTeamsData.length === 0) {
+    allTeams.innerHTML = '<div class="empty-state">👥 No teams registered yet</div>';
+    return;
+  }
+  
+  allTeamsData.forEach(team => {
+    const user = allUsersData.find(u => u.id === team.userId);
+    const mains = team.mains?.filter(m => m).join(', ') || 'None';
+    const subs = team.subs?.filter(s => s).join(', ') || 'None';
+    
+    allTeams.innerHTML += `
+      <div class="card">
+        <h4>🎮 ${escapeHtml(team.teamName || 'Unnamed Team')}</h4>
+        <p><strong>Owner:</strong> ${escapeHtml(user?.username || user?.email || 'Unknown')}</p>
+        <p><strong>Main Players:</strong> ${escapeHtml(mains)}</p>
+        <p><strong>Subs:</strong> ${escapeHtml(subs)}</p>
+        <p><strong>Erangel Drops:</strong> ${team.drops?.erangel?.filter(d => d).join(', ') || 'Not set'}</p>
+        <p><strong>Miramar Drops:</strong> ${team.drops?.miramar?.filter(d => d).join(', ') || 'Not set'}</p>
+        <p><strong>Rondo Drops:</strong> ${team.drops?.rondo?.filter(d => d).join(', ') || 'Not set'}</p>
+      </div>`;
+  });
+}
+
+/* LOGOUT */
+logoutBtn.onclick = () => {
+  if (confirm("Are you sure you want to logout?")) {
+    signOut(auth);
+  }
+};
+
+</script>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyA9R1LSbHzbf0_cz5gVNWmau3-7TQJIrRE",
+    authDomain: "storm-b0a55.firebaseapp.com",
+    projectId: "storm-b0a55",
+    storageBucket: "storm-b0a55.firebasestorage.app",
+    messagingSenderId: "428690182832",
+    appId: "1:428690182832:web:0e881d4b3c9203ab952175",
+    measurementId: "G-RJRYM92CL0"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+</body>
+</html>
